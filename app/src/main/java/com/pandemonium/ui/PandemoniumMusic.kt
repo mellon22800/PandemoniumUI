@@ -176,10 +176,31 @@ class PandemoniumMediaControlReceiver : android.content.BroadcastReceiver() {
 
 class PandemoniumMusicWidget : android.appwidget.AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        ids.forEach { id ->
+            val views = RemoteViews(context.packageName, R.layout.widget_music)
+            views.setOnClickPendingIntent(R.id.music_previous, controlIntent(context, PandemoniumMediaListener.ACTION_PREVIOUS, 201))
+            views.setOnClickPendingIntent(R.id.music_play_pause, controlIntent(context, PandemoniumMediaListener.ACTION_PLAY_PAUSE, 202))
+            views.setOnClickPendingIntent(R.id.music_next, controlIntent(context, PandemoniumMediaListener.ACTION_NEXT, 203))
+            manager.updateAppWidget(id, views)
+        }
+    }
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: android.os.Bundle) {
         val views = RemoteViews(context.packageName, R.layout.widget_music)
-        ids.forEach { manager.updateAppWidget(it, views) }
-        val refresh = Intent(context, PandemoniumMediaListener::class.java)
-        // The listener service is bound by Android after the user enables notification access.
-        context.sendBroadcast(Intent("com.pandemonium.ui.REFRESH_MUSIC"))
+        val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+        val diameter = (width * 0.48f).coerceIn(112f, 190f)
+        if (Build.VERSION.SDK_INT >= 31) {
+            views.setViewLayoutWidth(R.id.vinyl_disc, diameter, android.util.TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutHeight(R.id.vinyl_disc, diameter, android.util.TypedValue.COMPLEX_UNIT_DIP)
+        }
+        views.setOnClickPendingIntent(R.id.music_previous, controlIntent(context, PandemoniumMediaListener.ACTION_PREVIOUS, 201))
+        views.setOnClickPendingIntent(R.id.music_play_pause, controlIntent(context, PandemoniumMediaListener.ACTION_PLAY_PAUSE, 202))
+        views.setOnClickPendingIntent(R.id.music_next, controlIntent(context, PandemoniumMediaListener.ACTION_NEXT, 203))
+        manager.updateAppWidget(id, views)
+    }
+
+    private fun controlIntent(context: Context, action: String, requestCode: Int): PendingIntent {
+        val intent = Intent(context, PandemoniumMediaControlReceiver::class.java).setAction(action)
+        return PendingIntent.getBroadcast(context, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 }
