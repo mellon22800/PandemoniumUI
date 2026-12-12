@@ -27,7 +27,12 @@ class PandemoniumMediaListener : NotificationListenerService() {
         const val ACTION_PLAY_PAUSE = "com.pandemonium.ui.MEDIA_PLAY_PAUSE"
         const val ACTION_NEXT = "com.pandemonium.ui.MEDIA_NEXT"
         @Volatile private var activeController: MediaController? = null
+        @Volatile private var listenerInstance: PandemoniumMediaListener? = null
         @Volatile private var rotation = 0f
+
+        fun refreshWidgets() {
+            listenerInstance?.refreshController()
+        }
 
         fun control(action: String) {
             val controls = activeController?.transportControls ?: return
@@ -66,6 +71,7 @@ class PandemoniumMediaListener : NotificationListenerService() {
 
     override fun onListenerConnected() {
         super.onListenerConnected()
+        listenerInstance = this
         refreshController()
     }
 
@@ -81,6 +87,7 @@ class PandemoniumMediaListener : NotificationListenerService() {
         handler.removeCallbacksAndMessages(null)
         selected?.unregisterCallback(controllerCallback)
         activeController = null
+        if (listenerInstance === this) listenerInstance = null
         super.onDestroy()
     }
 
@@ -183,6 +190,7 @@ class PandemoniumMusicWidget : android.appwidget.AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.music_next, controlIntent(context, PandemoniumMediaListener.ACTION_NEXT, 203))
             manager.updateAppWidget(id, views)
         }
+        PandemoniumMediaListener.refreshWidgets()
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: android.os.Bundle) {
@@ -197,6 +205,7 @@ class PandemoniumMusicWidget : android.appwidget.AppWidgetProvider() {
         views.setOnClickPendingIntent(R.id.music_play_pause, controlIntent(context, PandemoniumMediaListener.ACTION_PLAY_PAUSE, 202))
         views.setOnClickPendingIntent(R.id.music_next, controlIntent(context, PandemoniumMediaListener.ACTION_NEXT, 203))
         manager.updateAppWidget(id, views)
+        PandemoniumMediaListener.refreshWidgets()
     }
 
     private fun controlIntent(context: Context, action: String, requestCode: Int): PendingIntent {
