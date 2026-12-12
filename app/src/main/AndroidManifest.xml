@@ -1,7 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Pandemonium UI" android:allowBackup="false">
+    <application
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:label="Pandemonium UI"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -9,5 +14,13 @@
             </intent-filter>
         </activity>
         <service android:name=".FemmeOverlayService" android:exported="false" />
+        <receiver android:name=".PandemoniumClockWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pandemonium_clock_widget_info" />
+        </receiver>
+        <receiver android:name=".PandemoniumBarWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pandemonium_bar_widget_info" />
+        </receiver>
     </application>
 </manifest>
