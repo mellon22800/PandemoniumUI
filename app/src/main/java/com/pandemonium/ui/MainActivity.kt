@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                     Card(colors = CardDefaults.cardColors(containerColor = panel), shape = RoundedCornerShape(22.dp)) {
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Фамм-компаньон", color = Color.White, fontSize = 19.sp)
-                            Text("Плавающий персонаж поверх приложений. Сейчас здесь базовая тестовая заглушка.", color = Color(0xFFBDAFC4))
+                            Text("Плавающий персонаж поверх приложений. Пока это ранняя тестовая версия.", color = Color(0xFFBDAFC4))
                             Button(onClick = {
                                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                                     val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
@@ -41,8 +41,14 @@ class MainActivity : ComponentActivity() {
                             OutlinedButton(onClick = { stopService(Intent(this@MainActivity, FemmeOverlayService::class.java)) }) { Text("Скрыть компаньона") }
                         }
                     }
+                    Card(colors = CardDefaults.cardColors(containerColor = panel), shape = RoundedCornerShape(22.dp)) {
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("Виджеты Пандемониума", color = Color.White, fontSize = 19.sp)
+                            Text("Добавь часы или барную карточку на главный экран: зажми пустое место на рабочем столе → Виджеты → Pandemonium UI.", color = Color(0xFFBDAFC4), fontSize = 14.sp)
+                        }
+                    }
                     Spacer(Modifier.weight(1f))
-                    Text("PANDЕMONIUM UI • 0.1.0", color = Color(0xFF76677E), modifier = Modifier.align(Alignment.CenterHorizontally))
+                    Text("PANDEMONIUM UI • 0.2.0", color = Color(0xFF76677E), modifier = Modifier.align(Alignment.CenterHorizontally))
                 }
             }
         }
