@@ -43,12 +43,21 @@ class MainActivity : ComponentActivity() {
                     }
                     Card(colors = CardDefaults.cardColors(containerColor = panel), shape = RoundedCornerShape(22.dp)) {
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("Музыкальный виджет", color = Color.White, fontSize = 19.sp)
+                            Text("Для обложек и управления треками разреши Pandemonium доступ к уведомлениям и активным медиасеансам.", color = Color(0xFFBDAFC4), fontSize = 14.sp)
+                            Button(onClick = { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) {
+                                Text("Настроить доступ к музыке")
+                            }
+                        }
+                    }
+                    Card(colors = CardDefaults.cardColors(containerColor = panel), shape = RoundedCornerShape(22.dp)) {
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text("Виджеты Пандемониума", color = Color.White, fontSize = 19.sp)
-                            Text("Добавь часы или барную карточку на главный экран: зажми пустое место на рабочем столе → Виджеты → Pandemonium UI.", color = Color(0xFFBDAFC4), fontSize = 14.sp)
+                            Text("Зажми пустое место на рабочем столе → Виджеты → Pandemonium UI. Размер часов и музыкальной карточки можно менять жестом изменения размера.", color = Color(0xFFBDAFC4), fontSize = 14.sp)
                         }
                     }
                     Spacer(Modifier.weight(1f))
-                    Text("PANDEMONIUM UI • 0.2.0", color = Color(0xFF76677E), modifier = Modifier.align(Alignment.CenterHorizontally))
+                    Text("PANDEMONIUM UI • 0.3.0", color = Color(0xFF76677E), modifier = Modifier.align(Alignment.CenterHorizontally))
                 }
             }
         }
