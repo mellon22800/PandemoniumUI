@@ -128,7 +128,7 @@ class PandemoniumMediaListener : NotificationListenerService() {
         views.setTextViewText(R.id.music_artist, artist)
         views.setTextViewText(R.id.music_play_pause, if (playing) "Ⅱ" else "▶")
         views.setImageViewBitmap(R.id.vinyl_disc, makeVinyl(artwork))
-        if (Build.VERSION.SDK_INT >= 31) views.setViewRotation(R.id.vinyl_disc, rotation)
+        if (Build.VERSION.SDK_INT >= 31) views.setFloat(R.id.vinyl_disc, "setRotation", rotation)
         views.setOnClickPendingIntent(R.id.music_previous, controlPendingIntent(ACTION_PREVIOUS, 201))
         views.setOnClickPendingIntent(R.id.music_play_pause, controlPendingIntent(ACTION_PLAY_PAUSE, 202))
         views.setOnClickPendingIntent(R.id.music_next, controlPendingIntent(ACTION_NEXT, 203))
