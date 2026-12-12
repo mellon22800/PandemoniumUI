@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_clock_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp"
+    android:background="@drawable/widget_panel">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P A N D E M O N I U M" android:textColor="#F0A0D4" android:textSize="10sp" />
+    <TextClock android:id="@+id/widget_clock_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textColor="#FFFFFF" android:textSize="42sp" android:fontFamily="sans-serif-light" />
+    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM" android:textColor="#C9B7CF" android:textSize="12sp" />
+</LinearLayout>
